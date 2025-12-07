@@ -249,7 +249,7 @@ export default function Home(){
                     <Button
                       size="small"
                       variant="contained"
-                      onClick={() => putInCart(p.title)}
+                      onClick={() => putInCart(product.title)}
                       sx={{ backgroundColor: '#DA291C', color: '#fff' }}
                     >
                       Add to cart
