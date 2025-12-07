@@ -1,6 +1,7 @@
 'use client';
 
 import * as React from 'react';
+import {useRouter} from 'next/navigation';
 
 import Avatar from '@mui/material/Avatar';
 import Button from '@mui/material/Button';
@@ -9,9 +10,13 @@ import FormControlLabel from '@mui/material/FormControlLabel';
 import Checkbox from '@mui/material/Checkbox';
 import Container from '@mui/material/Container';
 import Box from '@mui/material/Box';
+import Paper from '@mui/material/Paper';
+import Typography from '@mui/material/Typography';
+import styles from '../page.module.css';
 
 export default function RegisterPage(){
 
+  const router = useRouter();
   const handleSubmit = async (event) => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
@@ -68,6 +73,30 @@ export default function RegisterPage(){
   };
 
   return (
+
+    <main style={{padding: '16px'}}>
+
+      <header className={styles.header}>
+        <Box sx={{display: 'flex', alignItems: 'center', gap: 1}}>
+          <Paper sx={{px: 1, py: 0.5, backgroundColor: '#FFC72C'}}>
+            <Typography variant="h6" sx={{fontWeight: 700, color: '#8d0000'}}>
+              LOGO
+            </Typography>
+          </Paper>
+        </Box>
+        <div className={styles.headerRight}>
+          <Button
+            variant="outlined"
+            size="small"
+            onClick={() => router.push('/login')}
+            sx={{backgroundColor: '#DA291C', color: '#fff'}}
+          >
+            Login
+          </Button>
+
+        </div>
+      </header>
+
     <Container maxWidth="sm">
       <Box sx={{height: '100vh'}}>
         <Box component="form" onSubmit={handleSubmit} noValidate sx={{mt: 1}}>
@@ -142,5 +171,6 @@ export default function RegisterPage(){
         </Box>
       </Box>
     </Container>
+    </main>
   );
 }
